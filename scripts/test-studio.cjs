@@ -8,7 +8,7 @@ const studio = read("studio.html");
 const tags = read("tags.html");
 assert.equal(manifest.version, 1);
 assert.ok(Array.isArray(manifest.posts));
-assert.ok(manifest.posts.some(p => p.slug === "first-ramblings-october" && p.section === "blog"));
+assert.equal(new Set(manifest.posts.map(p => p.id)).size, manifest.posts.length, "Duplicate post IDs");
 for (const p of manifest.posts) {
   assert.ok(fs.existsSync(p.source), "Missing source: " + p.source);
   if (p.published) assert.ok(fs.existsSync(p.file), "Missing published file: " + p.file);
